@@ -125,7 +125,16 @@ agent. It does not configure customer-specific:
 
 These settings must be configured separately as part of the deployment.
 
-## 8. Troubleshooting
+## 8. Activate and onboard the device
+
+Installation does not automatically register the device with NetAxis Cloud.
+
+After installation, follow the
+[Device Activation & Onboarding Guide](DEVICE_ACTIVATION.md)
+to configure the NetAxis Cloud URL, enter the portal-generated activation
+code, and establish authenticated cloud communication.
+
+## 9. Troubleshooting
 
 If preflight checks fail, the installer stops before package
 installation changes are made. Review the reported failure and correct

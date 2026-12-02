@@ -80,7 +80,16 @@ The installer does not automatically reboot the device.
 ```text
 agent/
 ├── docs/
+│   ├── DEVICE_ACTIVATION.md
 │   └── INSTALLATION.md
 ├── netaxis-install.sh
 └── README.md
 ```
+
+## Device Activation & Onboarding
+
+After installing the agent, configure the customer's NetAxis Cloud URL
+and redeem the activation code generated in the portal.
+
+Follow the [Device Activation & Onboarding Guide](docs/DEVICE_ACTIVATION.md)
+to establish cloud communication and verify device claiming.
