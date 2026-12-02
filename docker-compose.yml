@@ -1,0 +1,84 @@
+# NetAxis application and PostgreSQL deployment.
+# Use scripts/install.sh for the first start.
+
+name: "${NETAXIS_DEPLOYMENT_NAME:-netaxis-deployment}"
+
+services:
+  postgres:
+    image: "${POSTGRES_IMAGE:-postgres:16}"
+    restart: unless-stopped
+    stop_grace_period: 1m
+    environment:
+      POSTGRES_DB: "${POSTGRES_DB:-netaxis_db}"
+      POSTGRES_USER: "${POSTGRES_INITDB_USER:?Set POSTGRES_INITDB_USER in .env}"
+      POSTGRES_PASSWORD: "${POSTGRES_INITDB_PASSWORD:?Set POSTGRES_INITDB_PASSWORD in .env}"
+      NETAXIS_DB_USER: "${POSTGRES_USER:?Set POSTGRES_USER in .env}"
+      NETAXIS_DB_PASSWORD: "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - type: bind
+        source: ./config/postgres/10-create-netaxis-app-user.sh
+        target: /docker-entrypoint-initdb.d/10-create-netaxis-app-user.sh
+        read_only: true
+        bind:
+          create_host_path: false
+    networks:
+      - netaxis
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -h 127.0.0.1 -p 5432 -U "$${NETAXIS_DB_USER}" -d "$${POSTGRES_DB}"
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+  netaxis:
+    image: "${NETAXIS_IMAGE:?Set NETAXIS_IMAGE in .env to an application image tag or digest}"
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 30s
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      API_PORT: "3000"
+      ADMIN_LOGIN: "${ADMIN_LOGIN:-admin}"
+      ADMIN_PASSWORD: "${ADMIN_PASSWORD:-}"
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_DB: "${POSTGRES_DB:-netaxis_db}"
+      POSTGRES_USER: "${POSTGRES_USER:?Set POSTGRES_USER in .env}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}"
+      POSTGRES_SSLMODE: "${POSTGRES_SSLMODE:-disable}"
+      JWT_ADMIN_SECRET: "${JWT_ADMIN_SECRET:?Set JWT_ADMIN_SECRET in .env}"
+      JWT_DEVICE_SECRET: "${JWT_DEVICE_SECRET:?Set JWT_DEVICE_SECRET in .env}"
+      NETAXIS_LICENSE_PATH: /etc/netaxis/license/license.bin
+    ports:
+      - "${NETAXIS_BIND_ADDRESS:-127.0.0.1}:${NETAXIS_HOST_PORT:-8080}:80"
+    volumes:
+      - type: bind
+        source: "${NETAXIS_LICENSE_FILE:-/opt/netaxis/license/license.bin}"
+        target: /etc/netaxis/license/license.bin
+        read_only: true
+        bind:
+          create_host_path: false
+    networks:
+      - netaxis
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+volumes:
+  postgres_data:
+    name: "${NETAXIS_DEPLOYMENT_NAME:-netaxis-deployment}_postgres_data"
+
+networks:
+  netaxis:

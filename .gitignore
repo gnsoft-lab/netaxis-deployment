@@ -1,0 +1,30 @@
+# Runtime environment and secrets
+.env
+.env.*
+!.env.example
+.secrets/
+secrets/
+*.secret
+*.secrets
+
+# Private key and binary license material
+**/*.key
+**/*.pem
+**/*.p12
+**/*.pfx
+**/*.der
+*.bin
+*.lic
+
+# Runtime data and backups
+/backups/
+/data/
+*.dump
+/backups/*.sql
+/backups/*.sql.gz
+
+# Logs and temporary files
+*.log
+*.tmp
+*.swp
+.DS_Store
