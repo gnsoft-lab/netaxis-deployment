@@ -139,6 +139,27 @@ The NetAxis OpenWrt Agent runs on supported OpenWrt devices and connects them to
 
 See the [OpenWrt Agent Installation Guide](agent/README.md) for supported platforms, package verification, and installation instructions.
 
+## NetAxis Cloud Manager — UI Preview
+
+Explore the NetAxis Cloud Manager interface.
+
+The dashboard provides centralized visibility into managed devices,
+connectivity, configuration health, and network activity.
+
+![NetAxis Cloud Manager Dashboard](docs/ui/images/dashboard.webp)
+
+Explore the complete interface:
+
+**[View UI Screenshots and Gallery](docs/ui/README.md)**
+
+The gallery includes:
+
+- Dashboard
+- Device Management
+- Device Provisioning
+- Runtime Status
+- Wireless Configuration
+
 ## Additional Documentation
 
 - [Detailed Installation Guide](docs/INSTALLATION.md)
