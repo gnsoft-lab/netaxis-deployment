@@ -160,6 +160,15 @@ The gallery includes:
 - Runtime Status
 - Wireless Configuration
 
+## Community & Feedback
+
+Join the NetAxis community and help shape future development.
+
+- [RC1 General Feedback & Bug Reports](https://github.com/gnsoft-lab/netaxis-deployment/discussions/2) — Share your experience, questions and suggestions.
+- [Supported Hardware Wishlist](https://github.com/gnsoft-lab/netaxis-deployment/discussions/3) — Suggest devices and help prioritize hardware compatibility.
+- [All NetAxis Discussions](https://github.com/gnsoft-lab/netaxis-deployment/discussions) — Join the community conversation.
+- [GitHub Issue Tracker](https://github.com/gnsoft-lab/netaxis-deployment/issues/new/choose) — Report reproducible bugs or request device support.
+
 ## Additional Documentation
 
 - [Detailed Installation Guide](docs/INSTALLATION.md)
