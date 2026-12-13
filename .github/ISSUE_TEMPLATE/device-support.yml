@@ -1,6 +1,7 @@
 name: Device Support Request
 description: Request NetAxis compatibility evaluation for an OpenWrt device.
 title: "[Device Support]: "
+labels: ["device-support"]
 
 body:
   - type: markdown

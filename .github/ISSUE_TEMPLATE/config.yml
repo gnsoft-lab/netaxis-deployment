@@ -1,0 +1,10 @@
+blank_issues_enabled: false
+
+contact_links:
+  - name: Request an Early Pilot
+    url: https://netaxis.tech/
+    about: For ISPs, WISPs, managed Wi-Fi providers, system integrators, OEMs and IoT solution providers exploring a NetAxis pilot.
+
+  - name: Discuss NetAxis on the OpenWrt Forum
+    url: https://forum.openwrt.org/t/project-netaxis-self-hosted-openwrt-network-management-platform/255988
+    about: Join the OpenWrt community discussion to ask questions and share NetAxis feedback.
