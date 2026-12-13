@@ -1,0 +1,129 @@
+name: Device Support Request
+description: Request NetAxis compatibility evaluation for an OpenWrt device.
+title: "[Device Support]: "
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for your interest in NetAxis!
+
+        Use this form to request compatibility evaluation for an OpenWrt
+        device that is not currently listed in the supported hardware
+        documentation.
+
+        Please provide accurate device and firmware information so we
+        can assess the hardware and determine the feasibility of support.
+
+  - type: input
+    id: manufacturer
+    attributes:
+      label: Device Manufacturer
+      description: Who manufactures this device?
+      placeholder: "Example: GL.iNet, TP-Link, MikroTik"
+    validations:
+      required: true
+
+  - type: input
+    id: device-model
+    attributes:
+      label: Exact Device Model
+      description: Include the hardware revision, if known.
+      placeholder: "Example: GL.iNet GL-B1300, hardware revision"
+    validations:
+      required: true
+
+  - type: input
+    id: openwrt-version
+    attributes:
+      label: OpenWrt Version
+      description: Specify the installed OpenWrt version or firmware build.
+      placeholder: "Example: 24.10.8, 23.05.5, SNAPSHOT"
+    validations:
+      required: true
+
+  - type: textarea
+    id: system-board
+    attributes:
+      label: Device Board Information
+      description: |
+        Connect to the device over SSH and run:
+
+        `ubus call system board`
+
+        Paste the complete command output below. This helps identify the
+        board name, target architecture, firmware release and hardware.
+      placeholder: "Paste the output of ubus call system board here."
+      render: json
+    validations:
+      required: true
+
+  - type: input
+    id: netaxis-agent-version
+    attributes:
+      label: NetAxis Agent Version
+      description: If the agent is not installed, enter "Not installed".
+      placeholder: "Example: 1.0-r2 or Not installed"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: uspot-hotspot
+    attributes:
+      label: Do you use or plan to use uSpot / hotspot features?
+      description: This helps us understand additional integration requirements.
+      options:
+        - "Yes - uSpot is currently installed and in use"
+        - "Yes - I need captive portal / hotspot functionality"
+        - "No - I only need device and Wi-Fi management"
+        - "Not sure"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: testing-availability
+    attributes:
+      label: Can you help test NetAxis on this device?
+      options:
+        - "Yes - I have physical access to the device"
+        - "Yes - I can provide remote testing access"
+        - "Possibly - subject to coordination"
+        - "No - I am only requesting future support"
+    validations:
+      required: true
+
+  - type: textarea
+    id: intended-use
+    attributes:
+      label: Intended Use and Requirements
+      description: |
+        Describe how you plan to use NetAxis and which capabilities matter
+        to you.
+      placeholder: |
+        Example:
+        - WISP / ISP device management
+        - Managed Wi-Fi
+        - Multiple SSIDs
+        - Captive portal / hotspot
+        - WPA-Enterprise / RADIUS
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional-information
+    attributes:
+      label: Additional Information
+      description: |
+        Share any relevant details, testing results, firmware links or
+        other information that may help evaluate this device.
+      placeholder: "Additional context..."
+    validations:
+      required: false
+
+  - type: markdown
+    attributes:
+      value: |
+        **Privacy reminder:** Review information before submitting.
+        Do not include passwords, SSH credentials, API tokens, private
+        customer information or other sensitive data. Redact sensitive
+        identifiers from any additional logs or attachments.
